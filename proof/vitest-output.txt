@@ -1,0 +1,50 @@
+
+ RUN  v5.1.2 C:/Users/Yusuf Abdi/Desktop/Projects/Upwork-Agentic/portfolio/lead-automation
+
+ ✓ tests/steps.test.ts > 1. validate > accepts a good lead and normalises email case 4ms
+ ✓ tests/steps.test.ts > 1. validate > returns one message per bad field 2ms
+ ✓ tests/steps.test.ts > 1. validate > defaults company to empty and rejects a filled honeypot 1ms
+ ✓ tests/steps.test.ts > 2. dedupe > normalises case and +tags 0ms
+ ✓ tests/steps.test.ts > 2. dedupe > flags a lead already in the index 1ms
+ ✓ tests/steps.test.ts > 3. enrich > reads the company domain and signals 1ms
+ ✓ tests/steps.test.ts > 3. enrich > detects free mail and disposable inboxes 0ms
+ ✓ tests/steps.test.ts > 3. enrich > uses TLD hints for region and industry 1ms
+ ✓ tests/steps.test.ts > 4. classify (rules) > finds automation intent and urgency 2ms
+ ✓ tests/steps.test.ts > 4. classify (rules) > marks link-stuffed pitches as spam 2ms
+ ✓ tests/steps.test.ts > 4. classify (rules) > routes job requests to careers with low priority 1ms
+ ✓ tests/steps.test.ts > 4. classify (Claude adapter, stubbed client) > sends model, schema format and no temperature, then reads parsed output 4ms
+ ✓ tests/steps.test.ts > 4. classify (Claude adapter, stubbed client) > throws on a refusal before reading content 1ms
+ ✓ tests/steps.test.ts > 4. classify (Claude adapter, stubbed client) > throws when the model stops for max_tokens 1ms
+ ✓ tests/steps.test.ts > 5. score > adds up traceable rules and routes hot leads with a mention 1ms
+ ✓ tests/steps.test.ts > 5. score > clamps to 0..100 and never routes spam 0ms
+ ✓ tests/steps.test.ts > 5. score > has tier thresholds at 40 and 70 0ms
+ ✓ tests/steps.test.ts > 6. sheet > memory sheet appends with a header offset 1ms
+ ✓ tests/steps.test.ts > 6. sheet > Google adapter signs a verifiable JWT, gets a token once and appends 106ms
+ ✓ tests/steps.test.ts > 6. sheet > Google adapter surfaces HTTP errors 40ms
+ ✓ tests/steps.test.ts > 7. notify > builds a Block Kit payload with @here for hot leads 0ms
+ ✓ tests/steps.test.ts > 7. notify > log notifier never touches the network 0ms
+ ✓ tests/steps.test.ts > 7. notify > Slack notifier posts JSON and throws on failure 1ms
+ ✓ tests/pipeline.test.ts > runPipeline > runs all eight steps for a good lead and writes a row and an alert 15ms
+ ✓ tests/pipeline.test.ts > runPipeline > stops at dedupe for the same email and writes nothing new 3ms
+ ✓ tests/pipeline.test.ts > runPipeline > stops at validate with field errors 1ms
+ ✓ tests/pipeline.test.ts > runPipeline > logs spam to the sheet but skips the alert 2ms
+ ✓ tests/pipeline.test.ts > runPipeline > falls back to rules when Claude refuses, and says so 4ms
+ ✓ tests/pipeline.test.ts > runPipeline > marks the run as error when the sheet append fails, and sends no alert 1ms
+ ✓ tests/pipeline.test.ts > runPipeline > drops unknown fields before storing the payload 0ms
+ ✓ tests/pipeline.test.ts > seed data and config > has 12 sample leads; one duplicate and one invalid stop early 4ms
+ ✓ tests/pipeline.test.ts > seed data and config > every test lead in the pool passes validation (no accents in emails) 3ms
+ ✓ tests/pipeline.test.ts > seed data and config > test leads never dedupe against each other 1ms
+ ✓ tests/pipeline.test.ts > seed data and config > stays in demo mode without LEADFLOW_MODE=live, even with keys set 1ms
+ ✓ tests/pipeline.test.ts > seed data and config > switches each integration on separately in live mode 0ms
+ ✓ tests/store.test.ts > stateless server store > returns the full run and leaves the server's seed state unchanged 20ms
+ ✓ tests/store.test.ts > stateless server store > dedupes and numbers correctly across separate instances using only the browser ledger 8ms
+ ✓ tests/store.test.ts > stateless server store > without the ledger a fresh instance has no memory of earlier runs 7ms
+ ✓ tests/store.test.ts > stateless server store > still dedupes against seeded leads, and a ledger cannot override a seeded entry 3ms
+ ✓ tests/store.test.ts > parseClientLedger > keeps well-formed entries and drops the rest 1ms
+ ✓ tests/store.test.ts > parseClientLedger > caps the number of entries 7ms
+
+ Test Files  3 passed (3)
+      Tests  41 passed (41)
+   Start at  19:16:11
+   Duration  1.30s (import 79%, tests 11%, transform 9%, worker 1%)
+

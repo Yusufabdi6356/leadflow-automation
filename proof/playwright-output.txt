@@ -1,0 +1,13 @@
+
+Running 8 tests using 1 worker
+
+  ok 1 [mobile] › e2e\flow.spec.ts:16:1 › form submit -> execution -> sheet row -> notification (7.4s)
+  ok 2 [mobile] › e2e\flow.spec.ts:98:1 › executions list and the Send test lead button (2.6s)
+  ok 3 [mobile] › e2e\flow.spec.ts:110:1 › seeded duplicate and invalid runs show where they stopped (2.0s)
+  ok 4 [mobile] › e2e\instances.spec.ts:9:1 › pages work when the API runs on a different server instance (4.5s)
+  ok 5 [desktop] › e2e\flow.spec.ts:16:1 › form submit -> execution -> sheet row -> notification (6.5s)
+  ok 6 [desktop] › e2e\flow.spec.ts:98:1 › executions list and the Send test lead button (3.2s)
+  ok 7 [desktop] › e2e\flow.spec.ts:110:1 › seeded duplicate and invalid runs show where they stopped (2.3s)
+  ok 8 [desktop] › e2e\instances.spec.ts:9:1 › pages work when the API runs on a different server instance (4.6s)
+
+  8 passed (42.6s)
