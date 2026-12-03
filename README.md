@@ -1,5 +1,9 @@
 # LeadFlow
 
+**Live demo:** https://lead-automation-two-steel.vercel.app (demo mode, made-up data)
+
+![One lead run shown step by step with input and output JSON](proof/desktop-05-execution.png)
+
 > **Design direction.** A transit line map for leads: each pipeline step is a station on a petrol line (#0d5c6b) over cool grey paper (#eceff0), and amber (#f2b134) is reserved for hot leads.
 > **Type:** Barlow Condensed for headings, Barlow for body, JetBrains Mono only inside JSON panels. Scale runs from 13px to 56px, roughly a major third.
 > **Spacing and radius:** a 4px Tailwind spacing grid, radius 3 / 6 / 10px (badge / control / panel). Red appears only on failures.
