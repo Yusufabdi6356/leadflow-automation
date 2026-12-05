@@ -21,11 +21,11 @@ async function Detail({ params }: { params: Promise<{ id: string }> }) {
 export default function ExecutionPage({ params }: PageProps<"/executions/[id]">) {
   return (
     <div>
-      <Link href="/executions" className="inline-flex items-center gap-1 text-sm font-semibold text-brand underline-offset-4 hover:underline">
-        <ArrowLeft size={16} aria-hidden /> All executions
+      <Link href="/executions" className="nb-btn nb-btn-sm">
+        <ArrowLeft size={16} strokeWidth={2.6} aria-hidden /> All executions
       </Link>
-      <div className="mt-4">
-        <Suspense fallback={<div className="h-96 animate-pulse rounded-lg bg-surface" aria-label="Loading execution" />}>
+      <div className="mt-6">
+        <Suspense fallback={<div className="h-96 nb-card animate-pulse" aria-label="Loading execution" />}>
           <Detail params={params} />
         </Suspense>
       </div>

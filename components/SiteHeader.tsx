@@ -19,17 +19,17 @@ function isActive(pathname: string, href: string) {
 
 function Brand() {
   return (
-    <Link href="/" className="flex items-center gap-2.5 rounded-sm">
-      <Mark className="h-7 w-7" />
-      <span className="font-display text-2xl leading-none font-semibold tracking-tight text-ink">LeadFlow</span>
+    <Link href="/" className="flex min-h-11 items-center gap-2.5 rounded-lg">
+      <Mark className="h-[34px] w-[34px]" />
+      <span className="text-xl leading-none font-bold tracking-[-0.02em] text-white">LeadFlow</span>
     </Link>
   );
 }
 
 export function SiteHeaderFallback() {
   return (
-    <header className="border-b border-line bg-surface">
-      <div className="mx-auto flex h-16 max-w-[1240px] items-center px-4 sm:px-6 lg:px-8">
+    <header className="on-dark bg-ink">
+      <div className="mx-auto flex h-[72px] max-w-[1280px] items-center px-4 sm:px-6 lg:px-7">
         <Brand />
       </div>
     </header>
@@ -55,8 +55,8 @@ export function SiteHeader() {
   }, [open]);
 
   return (
-    <header className="relative z-30 border-b border-line bg-surface">
-      <div className="mx-auto flex h-16 max-w-[1240px] items-center justify-between px-4 sm:px-6 lg:px-8">
+    <header className="on-dark relative z-30 bg-ink text-white">
+      <div className="mx-auto flex h-[72px] max-w-[1280px] items-center justify-between gap-4 px-4 sm:px-6 lg:px-7">
         <Brand />
         <nav aria-label="Main" className="hidden md:block">
           <ul className="flex items-center gap-1">
@@ -67,12 +67,11 @@ export function SiteHeader() {
                   <Link
                     href={item.href}
                     aria-current={active ? "page" : undefined}
-                    className={`relative block rounded-md px-3 py-2 text-sm font-medium transition-colors ${
-                      active ? "text-brand-strong" : "text-ink-2 hover:bg-surface-2 hover:text-ink"
+                    className={`inline-flex min-h-11 items-center rounded-lg px-3.5 text-sm font-semibold transition-colors ${
+                      active ? "bg-yellow text-ink" : "text-white hover:bg-white/15"
                     }`}
                   >
                     {item.label}
-                    {active && <span aria-hidden className="absolute inset-x-3 -bottom-[13px] h-[3px] rounded-full bg-brand" />}
                   </Link>
                 </li>
               );
@@ -81,18 +80,22 @@ export function SiteHeader() {
         </nav>
         <button
           type="button"
-          className="inline-flex h-10 w-10 items-center justify-center rounded-md border border-line text-ink md:hidden"
+          className="inline-flex h-11 w-11 items-center justify-center rounded-[10px] border-2 border-white text-white md:hidden"
           aria-expanded={open}
           aria-controls="mobile-nav"
           aria-label={open ? "Close menu" : "Open menu"}
           onClick={() => setOpen((v) => !v)}
         >
-          {open ? <X size={20} aria-hidden /> : <Menu size={20} aria-hidden />}
+          {open ? <X size={20} strokeWidth={2.6} aria-hidden /> : <Menu size={20} strokeWidth={2.6} aria-hidden />}
         </button>
       </div>
       {open && (
-        <nav id="mobile-nav" aria-label="Main" className="animate-rise absolute inset-x-0 top-16 border-b border-line bg-surface shadow-[0_12px_24px_-12px_rgba(21,33,43,0.25)] md:hidden">
-          <ul className="px-4 py-3">
+        <nav
+          id="mobile-nav"
+          aria-label="Main"
+          className="animate-rise absolute inset-x-0 top-[72px] border-t-2 border-white/20 bg-ink shadow-[0_6px_0_var(--ink)] md:hidden"
+        >
+          <ul className="grid gap-2 px-4 pt-3 pb-5">
             {NAV.map((item) => {
               const active = isActive(pathname, item.href);
               return (
@@ -100,14 +103,10 @@ export function SiteHeader() {
                   <Link
                     href={item.href}
                     aria-current={active ? "page" : undefined}
-                    className={`flex items-center gap-3 rounded-md px-2 py-3 text-base font-medium ${
-                      active ? "bg-brand-tint text-brand-strong" : "text-ink"
+                    className={`flex min-h-12 items-center rounded-[10px] border-2 px-4 text-base font-semibold ${
+                      active ? "border-yellow bg-yellow text-ink" : "border-white/40 text-white hover:border-white"
                     }`}
                   >
-                    <span
-                      aria-hidden
-                      className={`h-3 w-3 rounded-full border-2 ${active ? "border-brand bg-brand" : "border-line-strong bg-surface"}`}
-                    />
                     {item.label}
                   </Link>
                 </li>

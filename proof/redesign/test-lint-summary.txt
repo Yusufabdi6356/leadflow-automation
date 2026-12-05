@@ -1,0 +1,3 @@
+npm run lint: no errors
+ Test Files  3 passed (3)
+      Tests  41 passed (41)

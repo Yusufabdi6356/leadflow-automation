@@ -1,0 +1,58 @@
+PASS overflow 375 home: scrollWidth=375 viewport=375
+shot C:\Users\Yusuf Abdi\Desktop\Projects\Upwork-Agentic\portfolio\lead-automation\proof\redesign\375-01-home.png
+shot C:\Users\Yusuf Abdi\Desktop\Projects\Upwork-Agentic\portfolio\lead-automation\proof\redesign\375-02-menu-open.png
+nav click "Executions" -> /executions (active: Executions)
+nav click "Sheet" -> /sheet (active: Sheet)
+nav click "Notifications" -> /notifications (active: Notifications)
+nav click "Lead form" -> / (active: Lead form)
+menu closes on Escape: true
+shot C:\Users\Yusuf Abdi\Desktop\Projects\Upwork-Agentic\portfolio\lead-automation\proof\redesign\375-03-form-errors.png
+PASS overflow 375 form success: scrollWidth=375 viewport=375
+shot C:\Users\Yusuf Abdi\Desktop\Projects\Upwork-Agentic\portfolio\lead-automation\proof\redesign\375-04-form-success.png
+PASS overflow 375 execution detail: scrollWidth=375 viewport=375
+shot C:\Users\Yusuf Abdi\Desktop\Projects\Upwork-Agentic\portfolio\lead-automation\proof\redesign\375-05-execution-detail.png
+flow node click -> hash #step-score
+validate panel collapsed: true
+PASS overflow 375 sheet: scrollWidth=375 viewport=375
+shot C:\Users\Yusuf Abdi\Desktop\Projects\Upwork-Agentic\portfolio\lead-automation\proof\redesign\375-06-sheet.png
+PASS overflow 375 notifications: scrollWidth=375 viewport=375
+shot C:\Users\Yusuf Abdi\Desktop\Projects\Upwork-Agentic\portfolio\lead-automation\proof\redesign\375-07-notifications.png
+PASS overflow 375 executions list: scrollWidth=375 viewport=375
+shot C:\Users\Yusuf Abdi\Desktop\Projects\Upwork-Agentic\portfolio\lead-automation\proof\redesign\375-08-executions.png
+PASS overflow 375 seeded invalid run #12: scrollWidth=375 viewport=375
+shot C:\Users\Yusuf Abdi\Desktop\Projects\Upwork-Agentic\portfolio\lead-automation\proof\redesign\375-09-stopped-validation.png
+PASS overflow 375 failed-step fixture: scrollWidth=375 viewport=375
+shot C:\Users\Yusuf Abdi\Desktop\Projects\Upwork-Agentic\portfolio\lead-automation\proof\redesign\375-10-failed-step-fixture.png
+clear my runs removed button: true
+button shadow at rest: rgb(17, 17, 17) 5px 5px 0px 0px; pressed: rgb(17, 17, 17) 3px 3px 0px 0px transform matrix(1, 0, 0, 1, 2, 2)
+focus after 2 tabs: A "LFLeadFlow" outline solid 3px rgb(255, 210, 63) offset 3px
+375 console/page errors: Failed to load resource: the server responded with a status of 422 (Unprocessable Entity)
+PASS overflow 1440 home: scrollWidth=1440 viewport=1440
+shot C:\Users\Yusuf Abdi\Desktop\Projects\Upwork-Agentic\portfolio\lead-automation\proof\redesign\1440-01-home.png
+nav click "Executions" -> /executions (active: Executions)
+nav click "Sheet" -> /sheet (active: Sheet)
+nav click "Notifications" -> /notifications (active: Notifications)
+nav click "Lead form" -> / (active: Lead form)
+shot C:\Users\Yusuf Abdi\Desktop\Projects\Upwork-Agentic\portfolio\lead-automation\proof\redesign\1440-03-form-errors.png
+PASS overflow 1440 form success: scrollWidth=1440 viewport=1440
+shot C:\Users\Yusuf Abdi\Desktop\Projects\Upwork-Agentic\portfolio\lead-automation\proof\redesign\1440-04-form-success.png
+PASS overflow 1440 execution detail: scrollWidth=1440 viewport=1440
+shot C:\Users\Yusuf Abdi\Desktop\Projects\Upwork-Agentic\portfolio\lead-automation\proof\redesign\1440-05-execution-detail.png
+flow node click -> hash #step-score
+validate panel collapsed: true
+desktop flow container scrollWidth=1232 clientWidth=1232
+PASS overflow 1440 sheet: scrollWidth=1440 viewport=1440
+shot C:\Users\Yusuf Abdi\Desktop\Projects\Upwork-Agentic\portfolio\lead-automation\proof\redesign\1440-06-sheet.png
+PASS overflow 1440 notifications: scrollWidth=1440 viewport=1440
+shot C:\Users\Yusuf Abdi\Desktop\Projects\Upwork-Agentic\portfolio\lead-automation\proof\redesign\1440-07-notifications.png
+PASS overflow 1440 executions list: scrollWidth=1440 viewport=1440
+shot C:\Users\Yusuf Abdi\Desktop\Projects\Upwork-Agentic\portfolio\lead-automation\proof\redesign\1440-08-executions.png
+PASS overflow 1440 seeded invalid run #12: scrollWidth=1440 viewport=1440
+shot C:\Users\Yusuf Abdi\Desktop\Projects\Upwork-Agentic\portfolio\lead-automation\proof\redesign\1440-09-stopped-validation.png
+PASS overflow 1440 failed-step fixture: scrollWidth=1440 viewport=1440
+shot C:\Users\Yusuf Abdi\Desktop\Projects\Upwork-Agentic\portfolio\lead-automation\proof\redesign\1440-10-failed-step-fixture.png
+clear my runs removed button: true
+button shadow at rest: rgb(17, 17, 17) 5px 5px 0px 0px; pressed: rgb(17, 17, 17) 3px 3px 0px 0px transform matrix(1, 0, 0, 1, 2, 2)
+focus after 2 tabs: A "LFLeadFlow" outline solid 3px rgb(255, 210, 63) offset 3px
+1440 console/page errors: Failed to load resource: the server responded with a status of 422 (Unprocessable Entity)
+reduced motion animation-duration on flow nodes: 1e-05s

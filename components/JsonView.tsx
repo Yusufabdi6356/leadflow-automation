@@ -34,7 +34,7 @@ function render(value: unknown, indent: number, key: string): ReactNode {
           <span key={`${key}.${k}`}>
             {pad}
             {"  "}
-            <span className="text-[var(--json-key)]">{JSON.stringify(k)}</span>: {render(v, indent + 1, `${key}.${k}`)}
+            <span className="font-bold text-[var(--json-key)]">{JSON.stringify(k)}</span>: {render(v, indent + 1, `${key}.${k}`)}
             {i < entries.length - 1 ? ",\n" : "\n"}
           </span>
         ))}
@@ -49,11 +49,11 @@ function render(value: unknown, indent: number, key: string): ReactNode {
 export function JsonView({ value, label }: { value: unknown; label: string }) {
   return (
     <div className="min-w-0">
-      <p className="mb-1 text-xs font-semibold text-ink-2">{label}</p>
+      <p className="nb-label mb-1.5 text-ink">{label}</p>
       <pre
         tabIndex={0}
         aria-label={`${label} JSON`}
-        className="max-h-80 overflow-auto rounded-md border border-line bg-surface-2 p-3 font-mono whitespace-pre-wrap break-words text-[12.5px] leading-relaxed text-ink"
+        className="max-h-80 overflow-auto rounded-xl border-2 border-ink bg-surface-2 p-3 font-mono text-[12.5px] leading-relaxed break-words whitespace-pre-wrap text-ink"
       >
         {render(value, 0, "root")}
       </pre>

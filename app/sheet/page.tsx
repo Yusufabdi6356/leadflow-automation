@@ -17,13 +17,13 @@ export default function SheetPage() {
   const sheet = integrationStatus().find((s) => s.key === "sheet");
   return (
     <div>
-      <h1 className="font-display text-3xl font-semibold tracking-tight text-ink">Leads sheet</h1>
-      <p className="mt-1 max-w-2xl text-ink-2">
-        Each lead that passes validation and dedupe lands here as one row, newest at the top. Writing to: <span className="font-semibold text-ink">{sheet?.adapter}</span>.
+      <h1 className="text-[40px] leading-none font-bold tracking-[-0.035em] text-ink sm:text-5xl">Leads sheet</h1>
+      <p className="mt-3 max-w-2xl font-medium text-ink-2">
+        Each lead that passes validation and dedupe lands here as one row, newest at the top. Writing to: <span className="font-mono font-bold text-ink">{sheet?.adapter}</span>.
         Duplicates and invalid submissions never get a row.
       </p>
-      <div className="mt-6">
-        <Suspense fallback={<div className="h-64 animate-pulse rounded-lg bg-surface" aria-label="Loading sheet" />}>
+      <div className="mt-8">
+        <Suspense fallback={<div className="h-64 nb-card animate-pulse" aria-label="Loading sheet" />}>
           <SeededSheet />
         </Suspense>
       </div>

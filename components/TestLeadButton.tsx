@@ -2,7 +2,7 @@
 
 import { useRouter } from "next/navigation";
 import { useState } from "react";
-import { FlaskConical, LoaderCircle } from "lucide-react";
+import { LoaderCircle, Play } from "lucide-react";
 import { getLedger, recordRun } from "@/lib/demoState";
 import type { RunResult } from "@/lib/store";
 
@@ -31,22 +31,14 @@ export function TestLeadButton({ variant = "solid" }: { variant?: "solid" | "out
     }
   }
 
-  const cls =
-    variant === "solid"
-      ? "bg-ink text-white hover:bg-brand-strong"
-      : "border border-line-strong bg-surface text-ink hover:border-brand hover:text-brand";
+  const cls = variant === "solid" ? "nb-btn nb-btn-primary" : "nb-btn";
   return (
-    <div className="flex flex-col items-start gap-1">
-      <button
-        type="button"
-        onClick={run}
-        disabled={pending}
-        className={`inline-flex items-center gap-2 rounded-md px-4 py-2.5 text-sm font-semibold transition-colors disabled:cursor-wait disabled:opacity-70 ${cls}`}
-      >
-        {pending ? <LoaderCircle size={16} className="animate-spin" aria-hidden /> : <FlaskConical size={16} aria-hidden />}
+    <div className="flex flex-col items-start gap-2">
+      <button type="button" onClick={run} disabled={pending} aria-busy={pending} className={cls}>
+        {pending ? <LoaderCircle size={18} className="animate-spin" aria-hidden /> : <Play size={16} fill="currentColor" aria-hidden />}
         {pending ? "Running" : "Send test lead"}
       </button>
-      {error && <p role="alert" className="text-sm text-red">{error}</p>}
+      {error && <p role="alert" className="text-sm font-semibold text-red">{error}</p>}
     </div>
   );
 }

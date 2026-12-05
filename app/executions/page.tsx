@@ -18,16 +18,16 @@ export default function ExecutionsPage() {
     <div>
       <div className="flex flex-wrap items-end justify-between gap-4">
         <div>
-          <h1 className="font-display text-3xl font-semibold tracking-tight text-ink">Executions</h1>
-          <p className="mt-1 max-w-xl text-ink-2">Every run of the pipeline, newest first. Open one to see each step with its timing and the data that went in and out.</p>
+          <h1 className="text-[40px] leading-none font-bold tracking-[-0.035em] text-ink sm:text-5xl">Executions</h1>
+          <p className="mt-3 max-w-xl font-medium text-ink-2">Every run of the pipeline, newest first. Open one to see each step with its timing and the data that went in and out.</p>
         </div>
         <div className="flex flex-wrap items-start gap-3">
           <ResetLocalRuns />
           <TestLeadButton />
         </div>
       </div>
-      <div className="mt-6">
-        <Suspense fallback={<div className="h-64 animate-pulse rounded-lg bg-surface" aria-label="Loading executions" />}>
+      <div className="mt-8">
+        <Suspense fallback={<div className="h-64 nb-card animate-pulse" aria-label="Loading executions" />}>
           <SeededList />
         </Suspense>
       </div>

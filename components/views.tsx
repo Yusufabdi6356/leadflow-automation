@@ -22,10 +22,10 @@ function byIdDesc(seed: Execution[], local: Execution[]) {
 /* Executions list --------------------------------------------------------- */
 
 const MINI: Record<StepRun["status"], string> = {
-  success: "bg-brand",
-  stopped: "bg-amber",
-  error: "bg-red",
-  skipped: "bg-line-strong",
+  success: "bg-green border-ink",
+  stopped: "bg-yellow border-ink",
+  error: "bg-coral border-ink",
+  skipped: "bg-surface border-ink-3 border-dashed",
 };
 
 function MiniLine({ steps }: { steps: StepRun[] }) {
@@ -33,8 +33,8 @@ function MiniLine({ steps }: { steps: StepRun[] }) {
     <span className="flex items-center" aria-label={steps.map((s) => `${s.name}: ${s.status}`).join(", ")} role="img">
       {steps.map((s, i) => (
         <span key={s.key} className="flex items-center">
-          {i > 0 && <span className={`h-[2px] w-2 ${s.status === "skipped" ? "bg-line-strong" : "bg-brand"}`} />}
-          <span className={`h-2 w-2 rounded-full ${MINI[s.status]}`} />
+          {i > 0 && <span className={`h-[2px] w-2 ${s.status === "skipped" ? "bg-ink-3" : "bg-ink"}`} />}
+          <span className={`h-3 w-3 rounded-full border-2 ${MINI[s.status]}`} />
         </span>
       ))}
     </span>
@@ -48,7 +48,7 @@ export function ResetLocalRuns() {
     <button
       type="button"
       onClick={clearLocalState}
-      className="inline-flex items-center gap-2 rounded-md border border-line-strong bg-surface px-3 py-2.5 text-sm font-semibold text-ink-2 hover:border-brand hover:text-brand"
+      className="nb-btn nb-btn-sm"
     >
       <RotateCcw size={15} aria-hidden /> Clear my runs ({local.executions.length})
     </button>
@@ -60,29 +60,29 @@ export function ExecutionsList({ seed }: { seed: Execution[] }) {
   const executions = byIdDesc(seed, local?.executions ?? []);
   return (
     <>
-      <div className="hidden overflow-hidden rounded-lg border border-line bg-surface md:block">
+      <div className="nb-card hidden overflow-hidden md:block">
         <table className="w-full text-left text-sm">
           <caption className="sr-only">Pipeline executions, newest first</caption>
-          <thead className="border-b border-line bg-surface-2 text-xs text-ink-2">
+          <thead className="border-b-[2.5px] border-ink bg-ink text-white">
             <tr>
-              <th scope="col" className="px-4 py-3 font-semibold">Run</th>
-              <th scope="col" className="px-4 py-3 font-semibold">Lead</th>
-              <th scope="col" className="px-4 py-3 font-semibold">Steps</th>
-              <th scope="col" className="px-4 py-3 font-semibold">Status</th>
-              <th scope="col" className="px-4 py-3 font-semibold">Score</th>
-              <th scope="col" className="px-4 py-3 font-semibold">Category</th>
-              <th scope="col" className="px-4 py-3 text-right font-semibold">Time</th>
+              <th scope="col" className="nb-label px-4 py-3 text-[11px]">Run</th>
+              <th scope="col" className="nb-label px-4 py-3 text-[11px]">Lead</th>
+              <th scope="col" className="nb-label px-4 py-3 text-[11px]">Steps</th>
+              <th scope="col" className="nb-label px-4 py-3 text-[11px]">Status</th>
+              <th scope="col" className="nb-label px-4 py-3 text-[11px]">Score</th>
+              <th scope="col" className="nb-label px-4 py-3 text-[11px]">Category</th>
+              <th scope="col" className="nb-label px-4 py-3 text-right text-[11px]">Time</th>
             </tr>
           </thead>
           <tbody>
             {executions.map((e) => (
-              <tr key={e.id} className="group border-b border-line last:border-0 hover:bg-brand-tint/50">
+              <tr key={e.id} className="group border-b-2 border-ink last:border-0 hover:bg-yellow/30">
                 <td className="px-4 py-3">
-                  <Link href={`/executions/${e.id}`} className="font-semibold text-brand underline-offset-4 group-hover:underline">#{e.id}</Link>
-                  <p className="text-xs text-ink-3">{e.trigger}</p>
+                  <Link href={`/executions/${e.id}`} className="nb-link font-mono">#{e.id}</Link>
+                  <p className="font-mono text-xs text-ink-3">{e.trigger}</p>
                 </td>
                 <td className="max-w-[260px] px-4 py-3">
-                  <p className="truncate font-medium text-ink">{e.lead.name || "No name"}</p>
+                  <p className="truncate font-bold text-ink">{e.lead.name || "No name"}</p>
                   <p className="truncate text-xs text-ink-3">{e.lead.company || e.lead.email}</p>
                 </td>
                 <td className="px-4 py-3"><MiniLine steps={e.steps} /></td>
@@ -91,11 +91,11 @@ export function ExecutionsList({ seed }: { seed: Execution[] }) {
                   {e.statusReason && <p className="max-w-[200px] truncate text-xs text-ink-3" title={e.statusReason}>{e.statusReason}</p>}
                 </td>
                 <td className="px-4 py-3">
-                  {e.score !== null ? <span className="flex items-center gap-2 tabular-nums"><span className="font-semibold">{e.score}</span><TierBadge tier={e.tier} /></span> : <span className="text-ink-3">None</span>}
+                  {e.score !== null ? <span className="flex items-center gap-2 tabular-nums"><span className="font-mono font-bold">{e.score}</span><TierBadge tier={e.tier} /></span> : <span className="text-ink-3">None</span>}
                 </td>
                 <td className="px-4 py-3 text-ink-2">{e.category ? CATEGORY_LABELS[e.category] : "None"}</td>
-                <td className="px-4 py-3 text-right text-xs whitespace-nowrap text-ink-3">
-                  <p className="tabular-nums">{formatMs(e.durationMs)}</p>
+                <td className="px-4 py-3 text-right font-mono text-xs whitespace-nowrap text-ink-3">
+                  <p className="font-bold text-ink tabular-nums">{formatMs(e.durationMs)}</p>
                   <p>{formatTime(e.startedAt)}</p>
                 </td>
               </tr>
@@ -103,21 +103,21 @@ export function ExecutionsList({ seed }: { seed: Execution[] }) {
           </tbody>
         </table>
       </div>
-      <ul className="grid grid-cols-[minmax(0,1fr)] gap-3 md:hidden">
+      <ul className="grid grid-cols-[minmax(0,1fr)] gap-4 md:hidden">
         {executions.map((e) => (
           <li key={e.id}>
-            <Link href={`/executions/${e.id}`} className="block rounded-lg border border-line bg-surface p-4 hover:border-brand">
+            <Link href={`/executions/${e.id}`} className="nb-card-sm block p-4 active:translate-x-0.5 active:translate-y-0.5 active:shadow-[2px_2px_0_var(--ink)]">
               <div className="flex items-start justify-between gap-3">
                 <div className="min-w-0">
-                  <p className="font-semibold text-brand">#{e.id} <span className="font-normal text-ink-3">{e.trigger}</span></p>
-                  <p className="truncate font-medium text-ink">{e.lead.name || "No name"}</p>
+                  <p className="font-mono font-bold text-ink">#{e.id} <span className="font-normal text-ink-3">{e.trigger}</span></p>
+                  <p className="mt-1 truncate font-bold text-ink">{e.lead.name || "No name"}</p>
                   <p className="truncate text-xs text-ink-3">{e.lead.company || e.lead.email}</p>
                 </div>
                 <StatusBadge status={e.status} />
               </div>
               <div className="mt-3 flex items-center justify-between gap-3">
                 <MiniLine steps={e.steps} />
-                {e.score !== null && <span className="flex items-center gap-2 text-sm tabular-nums"><span className="font-semibold">{e.score}</span><TierBadge tier={e.tier} /></span>}
+                {e.score !== null && <span className="flex items-center gap-2 text-sm tabular-nums"><span className="font-mono font-bold">{e.score}</span><TierBadge tier={e.tier} /></span>}
               </div>
             </Link>
           </li>
@@ -132,7 +132,7 @@ export function ExecutionsList({ seed }: { seed: Execution[] }) {
 export function ExecutionView({ id, seed }: { id: number; seed: Execution | null }) {
   const local = useLocalState();
   if (seed) return <ExecutionDetail execution={seed} />;
-  if (!local) return <div className="h-96 animate-pulse rounded-lg bg-surface" aria-label="Loading execution" />;
+  if (!local) return <div className="nb-card h-96 animate-pulse" aria-label="Loading execution" />;
   const found = local.executions.find((e) => e.id === id);
   return found ? <ExecutionDetail execution={found} /> : <ExecutionNotFound />;
 }
@@ -148,18 +148,18 @@ export function SheetView({ seedRows, seedExecutions }: { seedRows: SheetRow[]; 
     [...seedExecutions, ...(local?.executions ?? [])].filter((e) => e.leadId).map((e) => [e.leadId as string, e.id]),
   );
   if (rows.length === 0) {
-    return <p className="rounded-lg border border-dashed border-line-strong p-8 text-center text-ink-2">The sheet is empty. Send the form to add the first row.</p>;
+    return <p className="rounded-2xl border-[2.5px] border-dashed border-ink bg-surface p-8 text-center font-medium text-ink-2">The sheet is empty. Send the form to add the first row.</p>;
   }
   return (
-    <div className="rounded-lg border border-line bg-surface">
+    <div className="nb-card overflow-hidden">
       <div className="overflow-x-auto" tabIndex={0} role="region" aria-label="Leads sheet, scrolls sideways">
         <table className="w-full min-w-[1180px] border-collapse text-left text-sm">
           <caption className="sr-only">Leads sheet, newest row first</caption>
           <thead>
-            <tr className="bg-surface-2 text-xs text-ink-2">
-              <th scope="col" className="sticky left-0 z-10 w-12 border-r border-b border-line bg-surface-2 px-2 py-2 text-center font-normal text-ink-3">#</th>
+            <tr className="bg-ink text-xs text-white">
+              <th scope="col" className="sticky left-0 z-10 w-12 border-r-2 border-b-2 border-ink bg-ink px-2 py-2.5 text-center font-mono font-normal text-yellow">#</th>
               {SHEET_COLUMNS.map((c) => (
-                <th key={c} scope="col" className="border-r border-b border-line px-3 py-2 font-semibold whitespace-nowrap last:border-r-0">{c}</th>
+                <th key={c} scope="col" className="border-r border-b-2 border-r-white/25 border-b-ink px-3 py-2.5 font-mono font-bold whitespace-nowrap last:border-r-0">{c}</th>
               ))}
             </tr>
           </thead>
@@ -168,31 +168,31 @@ export function SheetView({ seedRows, seedExecutions }: { seedRows: SheetRow[]; 
               const rowNumber = rows.length - i + 1;
               const execId = execFor.get(r.leadId);
               return (
-                <tr key={r.leadId} data-lead-id={r.leadId} className={`hover:bg-brand-tint/50 ${r.tier === "hot" ? "bg-amber-tint/40" : ""}`}>
-                  <th scope="row" className="sticky left-0 z-10 border-r border-b border-line bg-surface-2 px-2 py-2 text-center text-xs font-normal text-ink-3 tabular-nums">{rowNumber}</th>
-                  <td className="border-r border-b border-line px-3 py-2 text-xs whitespace-nowrap text-ink-2">{formatTime(r.timestamp)}</td>
-                  <td className="border-r border-b border-line px-3 py-2 font-semibold whitespace-nowrap">
-                    {execId ? <Link className="text-brand underline-offset-4 hover:underline" href={`/executions/${execId}`}>{r.leadId}</Link> : r.leadId}
+                <tr key={r.leadId} data-lead-id={r.leadId} className={`hover:bg-yellow/30 ${r.tier === "hot" ? "bg-coral/15" : ""}`}>
+                  <th scope="row" className="sticky left-0 z-10 border-r-2 border-b border-ink bg-surface-2 px-2 py-2 text-center font-mono text-xs font-normal text-ink-2 tabular-nums">{rowNumber}</th>
+                  <td className="border-r border-b border-ink/20 px-3 py-2 text-xs whitespace-nowrap text-ink-2">{formatTime(r.timestamp)}</td>
+                  <td className="border-r border-b border-ink/20 px-3 py-2 font-semibold whitespace-nowrap">
+                    {execId ? <Link className="nb-link font-mono" href={`/executions/${execId}`}>{r.leadId}</Link> : <span className="font-mono">{r.leadId}</span>}
                   </td>
-                  <td className="border-r border-b border-line px-3 py-2 whitespace-nowrap">{r.name}</td>
-                  <td className="border-r border-b border-line px-3 py-2 whitespace-nowrap text-ink-2">{r.email}</td>
-                  <td className="border-r border-b border-line px-3 py-2 whitespace-nowrap">{r.company || <span className="text-ink-3">blank</span>}</td>
-                  <td className="border-r border-b border-line px-3 py-2 whitespace-nowrap text-ink-2">{r.domain}</td>
-                  <td className="border-r border-b border-line px-3 py-2 whitespace-nowrap">{BUDGET_LABELS[r.budget]}</td>
-                  <td className="border-r border-b border-line px-3 py-2 whitespace-nowrap">{CATEGORY_LABELS[r.category]}</td>
-                  <td className="border-r border-b border-line px-3 py-2 capitalize">{r.priority}</td>
-                  <td className="border-r border-b border-line px-3 py-2 text-right font-semibold tabular-nums">{r.score}</td>
-                  <td className="border-r border-b border-line px-3 py-2"><TierBadge tier={r.tier} /></td>
-                  <td className="border-r border-b border-line px-3 py-2 whitespace-nowrap">{r.desk}</td>
-                  <td className="min-w-[280px] border-r border-b border-line px-3 py-2 text-ink-2">{r.summary}</td>
-                  <td className="border-b border-line px-3 py-2 text-ink-3">{r.source}</td>
+                  <td className="border-r border-b border-ink/20 px-3 py-2 whitespace-nowrap">{r.name}</td>
+                  <td className="border-r border-b border-ink/20 px-3 py-2 whitespace-nowrap text-ink-2">{r.email}</td>
+                  <td className="border-r border-b border-ink/20 px-3 py-2 whitespace-nowrap">{r.company || <span className="text-ink-3">blank</span>}</td>
+                  <td className="border-r border-b border-ink/20 px-3 py-2 whitespace-nowrap text-ink-2">{r.domain}</td>
+                  <td className="border-r border-b border-ink/20 px-3 py-2 whitespace-nowrap">{BUDGET_LABELS[r.budget]}</td>
+                  <td className="border-r border-b border-ink/20 px-3 py-2 whitespace-nowrap">{CATEGORY_LABELS[r.category]}</td>
+                  <td className="border-r border-b border-ink/20 px-3 py-2 capitalize">{r.priority}</td>
+                  <td className="border-r border-b border-ink/20 px-3 py-2 text-right font-mono font-bold tabular-nums">{r.score}</td>
+                  <td className="border-r border-b border-ink/20 px-3 py-2"><TierBadge tier={r.tier} /></td>
+                  <td className="border-r border-b border-ink/20 px-3 py-2 whitespace-nowrap">{r.desk}</td>
+                  <td className="min-w-[280px] border-r border-b border-ink/20 px-3 py-2 text-ink-2">{r.summary}</td>
+                  <td className="border-b border-ink/20 px-3 py-2 font-mono text-xs text-ink-2">{r.source}</td>
                 </tr>
               );
             })}
           </tbody>
         </table>
       </div>
-      <p className="border-t border-line px-4 py-2 text-xs text-ink-3">{rows.length} rows. Row 1 is the header, as in the real sheet.</p>
+      <p className="border-t-2 border-ink bg-surface-2 px-4 py-2.5 font-mono text-xs text-ink-2">{rows.length} rows. Row 1 is the header, as in the real sheet.</p>
     </div>
   );
 }
@@ -204,25 +204,25 @@ export function NotificationsView({ seed }: { seed: NotificationEntry[] }) {
   const seedIds = new Set(seed.map((n) => n.id));
   const notifications = [...(local?.notifications ?? []).filter((n) => !seedIds.has(n.id)), ...seed];
   if (notifications.length === 0) {
-    return <p className="rounded-lg border border-dashed border-line-strong p-8 text-center text-ink-2">No alerts yet. A routed lead posts one here.</p>;
+    return <p className="rounded-2xl border-[2.5px] border-dashed border-ink bg-surface p-8 text-center font-medium text-ink-2">No alerts yet. A routed lead posts one here.</p>;
   }
   return (
-    <ol className="grid grid-cols-[minmax(0,1fr)] gap-4">
+    <ol className="grid grid-cols-[minmax(0,1fr)] gap-6">
       {notifications.map((n) => (
-        <li key={n.id} data-lead-id={n.leadId} className={`rounded-lg border bg-surface ${n.tier === "hot" ? "border-amber" : "border-line"}`}>
-          <div className="flex flex-wrap items-center gap-x-4 gap-y-1 border-b border-line px-4 py-2 text-sm">
-            <span className="inline-flex items-center gap-1 font-semibold text-ink"><Hash size={14} aria-hidden />{n.channel.replace(/^#/, "")}</span>
+        <li key={n.id} data-lead-id={n.leadId} className="nb-card">
+          <div className="flex flex-wrap items-center gap-x-4 gap-y-2 border-b-2 border-ink px-4 py-3 text-sm">
+            <span className="inline-flex items-center gap-1 font-mono font-bold text-ink"><Hash size={14} strokeWidth={2.6} aria-hidden />{n.channel.replace(/^#/, "")}</span>
             <TierBadge tier={n.tier} />
-            <span className="text-ink-3">{n.adapter === "slack" ? (n.delivered ? "Posted to Slack" : "Slack post failed") : "Logged (demo, not sent)"}</span>
-            <Link href={`/executions/${n.executionId}`} className="ml-auto font-semibold text-brand underline-offset-4 hover:underline">
+            <span className="font-medium text-ink-2">{n.adapter === "slack" ? (n.delivered ? "Posted to Slack" : "Slack post failed") : "Logged (demo, not sent)"}</span>
+            <Link href={`/executions/${n.executionId}`} className="nb-link ml-auto inline-flex min-h-11 items-center font-mono text-xs sm:text-sm">
               {n.leadId}, execution #{n.executionId}
             </Link>
           </div>
-          <div className="grid grid-cols-[minmax(0,1fr)] gap-4 p-4 lg:grid-cols-[minmax(0,1fr)_minmax(0,1fr)]">
+          <div className="grid grid-cols-[minmax(0,1fr)] gap-5 p-4 sm:p-5 lg:grid-cols-[minmax(0,1fr)_minmax(0,1fr)]">
             <SlackPreview n={n} />
-            <details className="min-w-0 lg:border-l lg:border-line lg:pl-4">
-              <summary className="cursor-pointer text-sm font-semibold text-brand">Webhook payload</summary>
-              <div className="mt-2"><JsonView label="POST body" value={n.payload} /></div>
+            <details className="min-w-0 lg:border-l-2 lg:border-ink lg:pl-5">
+              <summary className="nb-btn nb-btn-sm cursor-pointer list-none [&::-webkit-details-marker]:hidden">Webhook payload</summary>
+              <div className="mt-4"><JsonView label="POST body" value={n.payload} /></div>
             </details>
           </div>
         </li>
