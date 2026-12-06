@@ -8,9 +8,26 @@ import "./globals.css";
 const body = Space_Grotesk({ variable: "--font-body", subsets: ["latin"], weight: ["400", "500", "600", "700"] });
 const code = JetBrains_Mono({ variable: "--font-code", subsets: ["latin"], weight: ["400", "500", "700"] });
 
+const SITE_URL = "https://lead-automation-two-steel.vercel.app";
+const DESCRIPTION = "Lead capture and routing pipeline: validate, dedupe, enrich, classify, score, append to a sheet and alert Slack, with a step-by-step execution log.";
+
 export const metadata: Metadata = {
-  title: { default: "LeadFlow", template: "%s | LeadFlow" },
-  description: "Lead capture and routing pipeline with a step-by-step execution log.",
+  metadataBase: new URL(SITE_URL),
+  title: { default: "LeadFlow: lead capture and routing pipeline", template: "%s | LeadFlow" },
+  description: DESCRIPTION,
+  robots: { index: true, follow: true },
+  openGraph: { type: "website", siteName: "LeadFlow", title: "LeadFlow: lead capture and routing pipeline", description: DESCRIPTION },
+  twitter: { card: "summary_large_image", title: "LeadFlow", description: DESCRIPTION },
+};
+
+const jsonLd = {
+  "@context": "https://schema.org",
+  "@type": "WebApplication",
+  name: "LeadFlow",
+  url: SITE_URL,
+  description: DESCRIPTION,
+  applicationCategory: "BusinessApplication",
+  operatingSystem: "Any",
 };
 
 export default function RootLayout({ children }: LayoutProps<"/">) {
@@ -30,6 +47,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
           {children}
         </main>
         <IntegrationFooter />
+        <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }} />
       </body>
     </html>
   );

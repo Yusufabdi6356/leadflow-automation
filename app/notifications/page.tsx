@@ -4,7 +4,7 @@ import { Suspense } from "react";
 import { NotificationsView } from "@/components/views";
 import { getSeedState } from "@/lib/store";
 
-export const metadata: Metadata = { title: "Notifications" };
+export const metadata: Metadata = { title: "Notifications", alternates: { canonical: "/notifications" } };
 
 async function SeededLog() {
   await connection();

@@ -1,3 +1,4 @@
+import type { Metadata } from "next";
 import Link from "next/link";
 import { LeadForm } from "@/components/LeadForm";
 import { TestLeadButton } from "@/components/TestLeadButton";
@@ -13,6 +14,8 @@ const STEPS = [
   { name: "Append to sheet", fill: "bg-surface", text: "One row per lead. An in-memory sheet in demo, Google Sheets in live mode." },
   { name: "Notify", fill: "bg-coral", text: "A Slack Block Kit message to the right desk. Hot leads ping the channel." },
 ];
+
+export const metadata: Metadata = { alternates: { canonical: "/" } };
 
 export default function Home() {
   return (
@@ -41,9 +44,12 @@ export default function Home() {
         </p>
         <ol className="mt-6 ml-1 grid gap-3 border-l-[3px] border-ink pl-[18px]">
           {STEPS.map((s, i) => (
-            <li key={s.name} className={`rounded-xl border-[2.5px] border-ink px-3.5 py-2.5 shadow-[4px_4px_0_var(--ink)] ${s.fill}`}>
+            <li key={s.name} style={{ animationDelay: `${300 + i * 260}ms` }} className={`flow-step rounded-xl border-[2.5px] border-ink px-3.5 py-2.5 shadow-[4px_4px_0_var(--ink)] ${s.fill}`}>
               <p className="font-bold text-ink">
                 <span className="font-mono text-sm">{String(i + 1).padStart(2, "0")}</span> {s.name}
+                <span aria-hidden className="flow-check ml-2 inline-block rounded-md border-2 border-ink bg-surface px-1.5 font-mono text-xs" style={{ animationDelay: `${520 + i * 260}ms` }}>
+                  ✓
+                </span>
               </p>
               <p className="text-sm font-medium text-ink">{s.text}</p>
             </li>

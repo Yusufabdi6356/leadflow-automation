@@ -5,7 +5,7 @@ import { SheetView } from "@/components/views";
 import { integrationStatus } from "@/lib/config";
 import { getSeedState } from "@/lib/store";
 
-export const metadata: Metadata = { title: "Sheet" };
+export const metadata: Metadata = { title: "Sheet", alternates: { canonical: "/sheet" } };
 
 async function SeededSheet() {
   await connection();

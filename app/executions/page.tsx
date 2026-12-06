@@ -5,7 +5,7 @@ import { TestLeadButton } from "@/components/TestLeadButton";
 import { ExecutionsList, ResetLocalRuns } from "@/components/views";
 import { getSeedState } from "@/lib/store";
 
-export const metadata: Metadata = { title: "Executions" };
+export const metadata: Metadata = { title: "Executions", alternates: { canonical: "/executions" } };
 
 async function SeededList() {
   await connection();

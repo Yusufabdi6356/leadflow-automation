@@ -139,6 +139,9 @@ export function ExecutionView({ id, seed }: { id: number; seed: Execution | null
 
 /* Sheet ------------------------------------------------------------------- */
 
+// Index of the Name column in SHEET_COLUMNS; it stays pinned beside the row number while the sheet scrolls.
+const NAME_COL = 2;
+
 export function SheetView({ seedRows, seedExecutions }: { seedRows: SheetRow[]; seedExecutions: Execution[] }) {
   const local = useLocalState();
   const seedIds = new Set(seedRows.map((r) => r.leadId));
@@ -158,8 +161,8 @@ export function SheetView({ seedRows, seedExecutions }: { seedRows: SheetRow[]; 
           <thead>
             <tr className="bg-ink text-xs text-white">
               <th scope="col" className="sticky left-0 z-10 w-12 border-r-2 border-b-2 border-ink bg-ink px-2 py-2.5 text-center font-mono font-normal text-yellow">#</th>
-              {SHEET_COLUMNS.map((c) => (
-                <th key={c} scope="col" className="border-r border-b-2 border-r-white/25 border-b-ink px-3 py-2.5 font-mono font-bold whitespace-nowrap last:border-r-0">{c}</th>
+              {SHEET_COLUMNS.map((c, i) => (
+                <th key={c} scope="col" className={`border-r border-b-2 border-r-white/25 border-b-ink px-3 py-2.5 font-mono font-bold whitespace-nowrap last:border-r-0 ${i === NAME_COL ? "sticky left-12 z-10 bg-ink shadow-[2px_0_0_var(--ink)]" : ""}`}>{c}</th>
               ))}
             </tr>
           </thead>
@@ -174,7 +177,7 @@ export function SheetView({ seedRows, seedExecutions }: { seedRows: SheetRow[]; 
                   <td className="border-r border-b border-ink/20 px-3 py-2 font-semibold whitespace-nowrap">
                     {execId ? <Link className="nb-link font-mono" href={`/executions/${execId}`}>{r.leadId}</Link> : <span className="font-mono">{r.leadId}</span>}
                   </td>
-                  <td className="border-r border-b border-ink/20 px-3 py-2 whitespace-nowrap">{r.name}</td>
+                  <td className="sticky left-12 z-10 border-r-2 border-b border-r-ink border-b-ink/20 bg-surface px-3 py-2 font-semibold whitespace-nowrap">{r.name}</td>
                   <td className="border-r border-b border-ink/20 px-3 py-2 whitespace-nowrap text-ink-2">{r.email}</td>
                   <td className="border-r border-b border-ink/20 px-3 py-2 whitespace-nowrap">{r.company || <span className="text-ink-3">blank</span>}</td>
                   <td className="border-r border-b border-ink/20 px-3 py-2 whitespace-nowrap text-ink-2">{r.domain}</td>
@@ -192,7 +195,7 @@ export function SheetView({ seedRows, seedExecutions }: { seedRows: SheetRow[]; 
           </tbody>
         </table>
       </div>
-      <p className="border-t-2 border-ink bg-surface-2 px-4 py-2.5 font-mono text-xs text-ink-2">{rows.length} rows. Row 1 is the header, as in the real sheet.</p>
+      <p className="border-t-2 border-ink bg-surface-2 px-4 py-2.5 font-mono text-xs text-ink-2">{rows.length} rows. Row 1 is the header, as in the real sheet. <span className="xl:hidden">Scroll sideways for all {SHEET_COLUMNS.length} columns →</span></p>
     </div>
   );
 }

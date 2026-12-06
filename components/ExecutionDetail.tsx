@@ -26,23 +26,17 @@ function StepPanel({ step, index }: { step: StepRun; index: number }) {
           <ChevronDown size={18} strokeWidth={2.6} aria-hidden className="text-ink transition-transform group-open:rotate-180" />
         </span>
       </summary>
-      <div className="border-t-2 border-ink px-4 py-4">
+      {ran && <div className="border-t-2 border-ink px-4 py-4">
         {step.note && <p className="mb-3 text-sm font-medium text-ink-2">{step.note}</p>}
         {step.error && (
           <p className="mb-3 rounded-lg border-2 border-ink bg-coral p-2 text-sm font-semibold text-ink">{step.error}</p>
         )}
-        {ran ? (
-          <>
-            <p className="mb-3 font-mono text-xs text-ink-3">Started {formatTime(step.startedAt)}</p>
-            <div className="grid grid-cols-[minmax(0,1fr)] gap-4 lg:grid-cols-2">
-              <JsonView label="Input" value={step.input} />
-              <JsonView label="Output" value={step.output} />
-            </div>
-          </>
-        ) : (
-          <p className="text-sm text-ink-3">This step did not run because an earlier step ended the flow.</p>
-        )}
-      </div>
+        <p className="mb-3 font-mono text-xs text-ink-3">Started {formatTime(step.startedAt)}</p>
+        <div className="grid grid-cols-[minmax(0,1fr)] gap-4 lg:grid-cols-2">
+          <JsonView label="Input" value={step.input} />
+          <JsonView label="Output" value={step.output} />
+        </div>
+      </div>}
     </details>
   );
 }
